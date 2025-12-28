@@ -1,0 +1,46 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+
+
+<div class="container-fluid px-3 my-4">
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn items-category">Veg</button>
+    <button class="btn items-category">Non-Veg</button>
+    <button class="btn items-category">Ice Creams</button>
+    <button class="btn items-category">Cool Drinks</button>
+  </div>
+</div>
+
+<div class="container my-4">
+  <div class="row g-3">
+
+    {% set products = [
+      {name:"Chicken Biryani", price:100, img:"chickenBiryani.jpg"},
+      {name:"Chicken Fried Rice", price:60, img:"chickenFriedRice.png"},
+      {name:"Egg Noodles", price:50, img:"eggNoodles.jpeg"},
+      {name:"Gobi Noodles", price:50, img:"gobiNoodles.jpg"},
+      {name:"Gobi Rice", price:60, img:"gobiRice.jpg"},
+      {name:"Parota", price:60, img:"parota.jpeg"},
+      {name:"Parota Chicken", price:80, img:"parotaWithChickenCurry.avif"},
+      {name:"Gobi", price:50, img:"gobi1.jpg"}
+    ] %}
+
+    {% for p in products %}
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card h-100">
+        <img src="/images/{{ p.img }}" class="card-img-top">
+        <div class="card-body text-center">
+          <h5>{{ p.name }}</h5>
+          <p>Spicy</p>
+          <p class="price">{{ p.price }}/-</p>
+          <a class="btn add-cart">Add Cart</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+{% endblock %}
